@@ -1,0 +1,60 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Customers - GoldPro Jewellery</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    <h2>Nagaveni Jewellery</h2>
+    <div class="profile">📞 Contact 9845681180</div>
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="/">🏠 Home</a>
+    <a href="/dashboard/">📊 Dashboard</a>
+    <a href="/customers/" class="active">👥 Customers</a>
+    <a href="/inventory/">📦 Inventory</a>
+    <a href="/reports/">📈 Reports</a>
+</div>
+
+<div class="main">
+    <h1>Customers</h1>
+    <div class="section-box">
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Phone</th>
+                <th>Email</th>
+                <th>Joined Date</th>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>Ramesh</td>
+                <td>9876543210</td>
+                <td>ramesh@email.com</td>
+                <td>2026-03-10</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>Sita</td>
+                <td>9123456780</td>
+                <td>sita@email.com</td>
+                <td>2026-03-15</td>
+            </tr>
+            <!-- Add more rows -->
+        </table>
+    </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

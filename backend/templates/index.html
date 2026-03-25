@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nagaveni Jewellery</title>
+<!-- Correct Django static links -->
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    <h2>Nagaveni Jewellery</h2>
+    <div class="profile">
+        🛒 Cart <span id="cartCount" class="cart-badge">0</span> | 📞 9845681180
+    </div>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="{% url 'index' %}">🏠 Home</a>
+    <a href="{% url 'dashboard' %}">📊 Dashboard</a>
+    <a href="{% url 'customers' %}">👥 Customers</a>
+    <a href="{% url 'inventory' %}">📦 Inventory</a>
+    <a href="{% url 'reports' %}">📈 Reports</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- HERO -->
+<div class="hero-box">
+    <h1>💎 Premium Jewellery Collection</h1>
+    <p>Explore Gold, Silver & Diamond Designs</p>
+</div>
+
+<!-- FEATURED -->
+<div class="section-box">
+    <div class="section-header">
+        <h2>🌟 Featured Collections</h2>
+        <span>View All</span>
+    </div>
+
+    <div class="featured-row">
+        <div class="featured-item">
+            <img src="{% static 'assets/ring.jpg' %}">
+            <p>Luxury Rings</p>
+        </div>
+        <div class="featured-item">
+            <img src="{% static 'assets/chain.jpg' %}">
+            <p>Gold Chains</p>
+        </div>
+        <div class="featured-item">
+            <img src="{% static 'assets/diamond1.jpg' %}">
+            <p>Diamond Sets</p>
+        </div>
+        <div class="featured-item">
+            <img src="{% static 'assets/necklace.jpg' %}">
+            <p>Necklaces</p>
+        </div>
+    </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+    <button onclick="filterItems('all')" class="active">All</button>
+    <button onclick="filterItems('ring')">Rings</button>
+    <button onclick="filterItems('chain')">Chains</button>
+    <button onclick="filterItems('necklace')">Necklace</button>
+</div>
+
+<!-- GOLD -->
+<div class="section-box gold-box">
+    <div class="section-header">
+        <h2>💰 Gold Collection</h2>
+    </div>
+
+    <div class="product-row">
+
+        <div class="product-card ring">
+            <div class="product-img">
+                <img src="{% static 'assets/ring.jpg' %}">
+                <span class="wishlist" onclick="toggleWishlist(this)">❤️</span>
+            </div>
+            <h3>Gold Ring</h3>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price gold">₹12,000</p>
+            <button onclick="addToCart()">🛒 Add to Cart</button>
+        </div>
+
+        <div class="product-card chain">
+            <div class="product-img">
+                <img src="{% static 'assets/chain.jpg' %}">
+                <span class="wishlist" onclick="toggleWishlist(this)">❤️</span>
+            </div>
+            <h3>Gold Chain</h3>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p class="price gold">₹25,000</p>
+            <button onclick="addToCart()">🛒 Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- SILVER -->
+<div class="section-box silver-box">
+    <div class="section-header">
+        <h2>🥈 Silver Collection</h2>
+    </div>
+
+    <div class="product-row">
+
+        <div class="product-card ring">
+            <div class="product-img">
+                <img src="{% static 'assets/silver2.jpg' %}">
+                <span class="wishlist" onclick="toggleWishlist(this)">❤️</span>
+            </div>
+            <h3>Silver Ring</h3>
+            <div class="rating">⭐⭐⭐⭐☆</div>
+            <p class="price silver">₹2,000</p>
+            <button onclick="addToCart()">🛒 Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+<!-- DIAMOND -->
+<div class="section-box diamond-box">
+    <div class="section-header">
+        <h2>💎 Diamond Collection</h2>
+    </div>
+
+    <div class="product-row">
+
+        <div class="product-card necklace">
+            <div class="product-img">
+                <img src="{% static 'assets/diamond2.jpg' %}">
+                <span class="wishlist" onclick="toggleWishlist(this)">❤️</span>
+            </div>
+            <h3>Diamond Necklace</h3>
+            <div class="rating">⭐⭐⭐⭐⭐</div>
+            <p class="price diamond">₹1,50,000</p>
+            <button onclick="addToCart()">🛒 Add to Cart</button>
+        </div>
+
+    </div>
+</div>
+
+</div>
+
+<!-- JS -->
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

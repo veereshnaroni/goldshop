@@ -1,0 +1,44 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard - GoldPro Jewellery</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    <h2>Nagaveni Jewellery</h2>
+    <div class="profile">🛒 Cart 0 | 📞 9845681180</div>
+</div>
+
+<!-- OVERLAY -->
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="/" >🏠 Home</a>
+    <a href="/dashboard/" class="active">📊 Dashboard</a>
+    <a href="/customers/">👥 Customers</a>
+    <a href="/inventory/">📦 Inventory</a>
+    <a href="/reports/">📈 Reports</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+    <h1>Dashboard</h1>
+    <div class="cards">
+        <div class="card highlight">💰 Gold Rate: ₹62,000</div>
+        <div class="card highlight">📦 Stock: 1,200g</div>
+        <div class="card highlight">👥 Customers: 85</div>
+        <div class="card highlight">💵 Sales Today: ₹4,500</div>
+    </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gold Shop Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="customers.html">Customers</a>
+    <a href="inventory.html">Inventory</a>
+    <a href="reports.html">Reports</a>
+</div>
+
+<div class="main">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+        <input type="text" placeholder="Search customers, items...">
+        <div class="profile">👤 Admin</div>
+    </div>
+
+    <!-- BANNER -->
+    <div class="banner">
+        <h1>Gold Shop Management</h1>
+        <p>Track gold, customers & profit in real-time</p>
+    </div>
+
+    <!-- CARDS -->
+    <div class="cards">
+        <div class="card">Gold Rate ₹ <span id="goldRate">--</span></div>
+        <div class="card">Stock <span id="stock">1200g</span></div>
+        <div class="card">Sales ₹ <span id="sales">45000</span></div>
+        <div class="card">Customers <span id="customers">85</span></div>
+    </div>
+
+    <!-- CHART -->
+    <div class="card">
+        <h2>Sales Overview</h2>
+        <canvas id="chart"></canvas>
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/app.js"></script>
+
+</body>
+</html>

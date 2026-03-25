@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Reports</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    <input type="text" placeholder="Search reports...">
+    <div class="profile">👤 Admin</div>
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="index.html">🏠 Dashboard</a>
+    <a href="customers.html">👥 Customers</a>
+    <a href="inventory.html">📦 Inventory</a>
+    <a href="reports.html" class="active">📊 Reports</a>
+</div>
+
+<div class="main">
+
+<h1>📊 Business Reports</h1>
+
+<div class="cards">
+    <div class="card">Total Sales ₹ 2,50,000</div>
+    <div class="card">Gold Used 500g</div>
+    <div class="card">Profit ₹ 75,000</div>
+</div>
+
+<div class="card">
+    <h2>Monthly Sales</h2>
+    <canvas id="reportChart"></canvas>
+</div>
+
+</div>
+
+<script>
+let ctx = document.getElementById("reportChart");
+
+new Chart(ctx, {
+    type: "line",
+    data: {
+        labels: ["Jan","Feb","Mar","Apr","May"],
+        datasets: [{
+            label: "Sales",
+            data: [50000,80000,60000,90000,120000]
+        }]
+    }
+});
+</script>
+
+<script src="js/app.js"></script>
+</body>
+</html>

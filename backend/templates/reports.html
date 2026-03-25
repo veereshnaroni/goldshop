@@ -1,0 +1,74 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Reports - GoldPro Jewellery</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    <h2>Nagaveni Jewellery</h2>
+    <div class="profile">📞 Contact 9845681180</div>
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="/">🏠 Home</a>
+    <a href="/dashboard/">📊 Dashboard</a>
+    <a href="/customers/">👥 Customers</a>
+    <a href="/inventory/">📦 Inventory</a>
+    <a href="/reports/" class="active">📈 Reports</a>
+</div>
+
+<div class="main">
+    <h1>Reports</h1>
+
+    <div class="section-box">
+        <h2>📊 Gold Rate Over Last 7 Days</h2>
+        <canvas id="goldChart"></canvas>
+    </div>
+
+    <div class="section-box">
+        <h2>📊 Sales Overview</h2>
+        <canvas id="salesChart"></canvas>
+    </div>
+</div>
+
+<script>
+const ctx = document.getElementById('goldChart').getContext('2d');
+new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Gold Rate (₹)',
+            data: [61000, 61500, 62000, 61800, 62200, 62500, 62000],
+            borderColor: 'gold',
+            fill: false
+        }]
+    }
+});
+
+const ctx2 = document.getElementById('salesChart').getContext('2d');
+new Chart(ctx2, {
+    type: 'bar',
+    data: {
+        labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+        datasets: [{
+            label: 'Sales ₹',
+            data: [2000, 3000, 4500, 4000, 5000, 6000, 4500],
+            backgroundColor: 'orange'
+        }]
+    }
+});
+</script>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

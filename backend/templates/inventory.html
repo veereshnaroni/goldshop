@@ -1,0 +1,72 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Inventory - GoldPro Jewellery</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+
+<div class="topbar">
+    <div class="menu-icon" onclick="toggleSidebar()">☰</div>
+    <h2>Nagaveni Jewellery</h2>
+    <div class="profile">📞 Contact 9845681180</div>
+</div>
+
+<div id="overlay" onclick="closeSidebar()"></div>
+
+<div class="sidebar" id="sidebar">
+    <h2>💎 GoldPro</h2>
+    <a href="/">🏠 Home</a>
+    <a href="/dashboard/">📊 Dashboard</a>
+    <a href="/customers/">👥 Customers</a>
+    <a href="/inventory/" class="active">📦 Inventory</a>
+    <a href="/reports/">📈 Reports</a>
+</div>
+
+<div class="main">
+    <h1>Inventory</h1>
+
+    <div class="section-box gold-box">
+        <h2>💰 Gold Items</h2>
+        <div class="product-row">
+            <div class="product-card">
+                <img src="{% static 'assets/ring.jpg' %}" alt="Gold Ring">
+                <h3>Gold Ring</h3>
+                <p class="price gold">₹12,000</p>
+            </div>
+            <div class="product-card">
+                <img src="{% static 'assets/chain.jpg' %}" alt="Gold Chain">
+                <h3>Gold Chain</h3>
+                <p class="price gold">₹25,000</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box silver-box">
+        <h2>🥈 Silver Items</h2>
+        <div class="product-row">
+            <div class="product-card">
+                <img src="{% static 'assets/silver1.jpg' %}" alt="Silver Ring">
+                <h3>Silver Ring</h3>
+                <p class="price silver">₹2,000</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="section-box diamond-box">
+        <h2>💎 Diamond Items</h2>
+        <div class="product-row">
+            <div class="product-card">
+                <img src="{% static 'assets/diamond1.jpg' %}" alt="Diamond Ring">
+                <h3>Diamond Ring</h3>
+                <p class="price diamond">₹80,000</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
